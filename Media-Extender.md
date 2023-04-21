@@ -8,7 +8,7 @@ There's two classes that might help with loading assets into the game, Addressab
 
 ## Addressable Extender
 
-Right now all that Addressable Extender can offer is uploading a secondary Addressable catalog to the game. When it comes to Animation Clips for the webcam/streaming, and sprites used for My Pictures, the game use its own implementation of Addressables to load and unload those assets. The game doesn't do the same for Audio Clips; for those the game loads them locally. 
+All that Addressable Extender can offer is uploading a secondary Addressable catalog to the game. When it comes to Animation Clips for the webcam/streaming, and sprites used for My Pictures, the game use its own implementation of Addressables to load and unload those assets. The game doesn't do the same for Audio Clips; for those the game loads them locally. 
 
 Right now this plugin doesn't include unloading unused custom Audio Clips using Addressables in the game.
 
