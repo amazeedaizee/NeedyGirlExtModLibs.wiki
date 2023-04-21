@@ -183,6 +183,7 @@ In addition to the table, you can add extra conditions to your event by using `S
 |-----------| ----------- | ----------- |
 |List\<NgoExtEvent\>| extEventList | The list of custom special day events to load. |
 
+This method adds custom special events to the game. When these events happen depends on what version of the method you use, and your `SetCondition`. Other fixed/milestone events take priority over yours, so this method is more for events with very unique conditions. If you want to replace a specific event, use `HijackOriginalEvent` instead.
 
 # Ending Extender
 
