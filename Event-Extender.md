@@ -54,7 +54,8 @@ Note: `Ending_Yarisute` is the class that represents Nerdy Girl Overload.
 
 ### Overloads
 
-#### HijackOriginalEvent<T, ExT>()
+
+**HijackOriginalEvent\<T, ExT\>()**
 
     public static void HijackOriginalEvent<T, ExT>()
 
@@ -64,6 +65,87 @@ Note: `Ending_Yarisute` is the class that represents Nerdy Girl Overload.
 | ----------- | ----------- |
 | T (NgoEvent)     | The event to replace. |
 | ExT (NgoExtEvent)  | The event that will be loaded instead. |
+
+
+***
+
+
+**HijackOriginalEvent\<T\>(NgoExtEvent replacement)**
+
+    public static void HijackOriginalEvent<T>(NgoExtEvent replacement)
+
+**Type Parameters**
+    
+| Name        | Description |
+| ----------- | ----------- |
+| T (NgoEvent)| The event to replace. |
+
+**Parameters**
+
+|Type       | Name        | Description |
+|-----------| ----------- | ----------- |
+|NgoExtEvent| replacement | The event that will be loaded instead. |
+
+
+***
+
+**HijackOriginalEvent(NgoEvent original, NgoExtEvent replacement)**
+
+    public static void HijackOriginalEvent(NgoEvent original, NgoExtEvent replacement)
+
+
+**Parameters**
+
+|Type       | Name        | Description |
+|-----------| ----------- | ----------- |
+|NgoEvent  | original | The event to replace. |
+|NgoExtEvent| replacement | The event that will be loaded instead. |
+
+
+***
+
+**HijackOriginalEvent\<T\>(List\<NgoExtEvent\> replacements)**
+
+    public static void HijackOriginalEvent<T>(List<NgoExtEvent> replacements)
+
+**Type Parameters**
+    
+| Name        | Description |
+| ----------- | ----------- |
+| T (NgoEvent)| The event to replace. |
+
+
+**Parameters**
+
+|Type       | Name        | Description |
+|-----------| ----------- | ----------- |
+|List\<NgoExtEvent\>| replacements | The events that will be loaded instead. |
+
+
+***
+
+
+**HijackOriginalEvent(NgoEvent original, List\<NgoExtEvent\> replacements)**
+
+    public static void HijackOriginalEvent(NgoEvent original, List<NgoExtEvent> replacements)
+
+**Parameters**
+
+|Type       | Name        | Description |
+|-----------| ----------- | ----------- |
+|NgoEvent| original | The event to replace. |
+|List\<NgoExtEvent\>| replacements | The events that will be loaded instead. |
+
+##SetRandomDayExtEvent
+
+This method allows you to add custom Random Day Events to the game. (The events that happen at the start of day that's not fixed/milestone.) 
+
+If you want your custom random day event to appear during a specific stat, their class name has to end in specific characters:
+
+|EndsWith   | Condition   |
+|-----------| ----------- | 
+|`_FH`      | 500k or more Followers |
+|`_FH`      | 500k or more Followers |
 
 
 # Ending Extender
