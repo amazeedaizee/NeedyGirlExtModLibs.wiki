@@ -2,15 +2,19 @@ This plugin focuses on adding custom animations, custom My Picture pictures, and
 
 There are three main classes that focus on each, in addition to two other classes that focus on helping with loading assets.
 
-# Loading Assets: Addressables vs Asset Bundles for Animations/Sprites
+# Loading Assets: Addressables and Asset Bundles 
 
-Before loading in your assets to the game, you should consider _how_ you're going to load those assets. 
+There's two classes that might help with loading assets into the game, Addressable Extender and Asset Bundle Loader.
 
-Relying on non-Addressable Asset Bundles in your mod can make your mod more user-friendly, as the user can simply place your mod in BepInEx's plugins folder, and be done with it. Just note that animations and sprites will load instantaneously, and might slightly use up more memory.
+## Addressable Extender
 
-Addressables, on the other hand, can help a bit with performance, as the game only loads in animations and sprites when it needs to, though the user would have to drag your addressable asset bundles to the StreamingAssets folder in order for the game to see those assets. Using Addressables can also help your mod look more consistent with the game, as that is also how the game normally loads its own animations/sprites.
+Right now all that Addressable Extender can offer is uploading a secondary Addressable catalog to the game. When it comes to Animation Clips for the webcam/streaming, and sprites used for My Pictures, the game use its own implementation of Addressables to load and unload those assets. The game doesn't do the same for Audio Clips; for those the game loads them locally. 
 
-**Note: This doesn't include AudioClips, as those as loaded by the game locally, and not through Addressables.**
+Right now this plugin doesn't include unloading unused custom Audio Clips using Addressables in the game.
+
+## Asset Bundle Loader
+
+Asset Bundle Loader helps with loading in specific assets from your asset bundle into the game. At least in the plugin code it places any relevant assets into specific Lists, where it stores them for later use, then unloads any assets that aren't placed in Lists (with the exception of Sprites referenced by Animation Clips.)
 
 # WebCam Extender
 
