@@ -46,3 +46,24 @@ This manager focuses on custom streams.
 
 # Playing List
 
+## AngelTalk()
+
+## AngelTalkToHaters()
+
+## KTalk()
+
+## SuperKTalk()
+
+## SuperKTalk_RepTwice()
+
+## SuperKTalk_RepConvo()
+
+## KusoKTalk()
+
+## SetMobs()
+
+## ReadComments()
+
+## PlaySound()
+
+## PlayEffect()
