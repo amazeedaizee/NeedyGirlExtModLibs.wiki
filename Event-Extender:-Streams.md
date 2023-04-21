@@ -22,6 +22,27 @@ This manager focuses on custom streams.
 
 # Ext Action Stream
 
+    public abstract class ExtActionStream : ExtStream
+        {
+            protected internal bool isDiscovered = false;
+
+            public abstract string Id { get; }
+        
+            public abstract TweetType TweetId { get; }
+
+            public abstract AlphaTypeToData LabelData { get; }
+
+            public virtual EgosaMaster.Param SearchResult { get => null; }
+
+            public virtual CmdMaster.Param CommandResult { get => null; }
+        }
+
 # Stream Settings 
 
+## SetCustomReactAnim()
+## HasEndSplashScreen()
+## SetExtWatcingNum()
+## SetExtStreamBG()
+
 # Playing List
+
