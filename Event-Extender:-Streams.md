@@ -1,6 +1,3 @@
-# Stream Extender
-
-This manager focuses on custom streams.
 
 # Ext Stream
     public abstract class ExtStream
