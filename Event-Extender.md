@@ -24,7 +24,32 @@ The `Id` string is optional; however it is required for the `Id` to not be null 
 
 `SetCondition` is useful if you want your event to only happen if your condition returns true. Some methods however don't read from `SetCondition`, so keep that in mind (well... actually it's only one method, but still).
 
-## HijackOriginalEvent
+## StartCustomEvent()
+
+**StartCustomEvent\<T\>() **
+
+     public static void StartCustomEvent<T>()
+
+
+ | Name     | Description |
+| ----------- | ----------- |
+| T (NgoEvent)     | The event to start. |
+
+This method automatically starts a custom event. (well... technically any event can run since the argument accepts a regular NgoEvent type.) NgoExtEvents you have can also be used here since that class inherits from NgoEvent, so `SetConditions` aren't read when using this method.
+
+### More Overloads
+
+**StartCustomEvent(NgoEvent ngoEvent)**
+
+     public static void StartCustomEvent(NgoEvent ngoEvent)
+
+**Type Parameters**
+
+|Type       | Name        | Description |
+|-----------| ----------- | ----------- |
+|NgoEvent| replacement | The event to start. |
+
+## HijackOriginalEvent()
 
 **HijackOriginalEvent\<T, ExT\>()**
 
@@ -135,7 +160,9 @@ Note: `Ending_Yarisute` is the class that represents Nerdy Girl Overload.
 |NgoEvent| original | The event to replace. |
 |List\<NgoExtEvent\>| replacements | The events that will be loaded instead. |
 
-## SetRandomDayExtEvent
+## SetRandomDayExtEvent()
+
+**SetRandomDayExtEvents(List<NgoExtEvent> extEventList)**
 
         public static void SetRandomDayExtEvents(List<NgoExtEvent> extEventList)
 
@@ -144,9 +171,9 @@ Note: `Ending_Yarisute` is the class that represents Nerdy Girl Overload.
 |List\<NgoExtEvent\>| extEventList | The list of custom random day events to load. |
 
 This method allows you to add custom Random Day Events to the game. (The events that happen at the start of day that's not fixed/milestone.) 
-Make sure these events have Id's on them, as that is what the plugin uses to add them to the game's Event History.
+Make sure these events have `Id's` on them, as that is what the plugin uses to add them to the game's Event History.
 
-If you want your custom random day event to have a chance to appear during a specific stat range, their Id has to end in specific characters:
+If you want your custom random day event to have a chance to appear during a specific stat range, their `Id` has to end in specific characters:
 
 |EndsWith   | Condition   |
 |-----------| ----------- | 
@@ -163,7 +190,7 @@ If you want your custom random day event to have a chance to appear during a spe
 In addition to the table, you can add extra conditions to your event by using `SetCondition`. Just make sure they fulfill the primary conditions first from the table listed. If you don't want to add any extra conditions to your event, you can just make your `SetCondition` always return true.
 
 
-## SetSpecial(Time)ExtEvent
+## SetSpecial(Time)ExtEvent()
 
 **SetSpecialDayExtEvent(List\<NgoExtEvent\> extEventList)**
 
