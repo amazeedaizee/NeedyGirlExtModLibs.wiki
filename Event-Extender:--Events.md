@@ -216,9 +216,6 @@ This method adds custom special events to the game. When these events happen dep
 
 This manager focuses on custom endings.
 
-# Stream Extender
-
-This manager focuses on custom streams.
 
 
 ***
