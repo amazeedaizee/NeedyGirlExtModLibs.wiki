@@ -1,16 +1,5 @@
-This plugin focuses on creating new and/or modifying existing events, endings, or streams.
 
-There are three main classes on this plugin, each focusing on different events.
-
-
-***
-
-
-# Event Extender
-
-This manager focuses on custom events. 
-
-## NgoExtEvent
+# NgoExtEvent
 
       public abstract class NgoExtEvent : NgoEvent
       {
@@ -23,6 +12,10 @@ When creating custom events, this is the class you'd mostly use (to make other s
 The `Id` string is optional; however it is required for the `Id` to not be null if your event is for a Random Day Event.
 
 `SetCondition` is useful if you want your event to only happen if your condition returns true. Some methods however don't read from `SetCondition`, so keep that in mind (well... actually it's only one method, but still).
+
+# Event Extender
+
+This manager focuses on custom events created using classes that inherit from NgoExtEvent. 
 
 ## StartCustomEvent()
 
