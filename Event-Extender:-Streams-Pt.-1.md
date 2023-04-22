@@ -1,4 +1,4 @@
-When creating custom streams
+Custom streams when using this plugin are derived from either ExtStream or ExtActionStream, depending on what kind of stream you want to do.
 
 # Ext Stream
     public abstract class ExtStream
