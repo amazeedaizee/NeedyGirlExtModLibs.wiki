@@ -2,10 +2,14 @@
 # NgoExtEvent
 
       public abstract class NgoExtEvent : NgoEvent
-      {
-          public virtual string Id => null;
-          public abstract bool SetCondition();
-      }
+
+**Public Properties, Functions, etc.**
+
+|Modifier |Type       | Name        | Description |
+|-----------|-----------| ----------- | ----------- |
+|virtual | string | Id | The name of the custom event. |
+|abstract | bool | SetCondition() | A function that sets the condition of the event, runs if returns true. |
+
 
 When creating custom events, this is the class you'd mostly use (to make other subclasses that inherits from this one). `NgoExtEvent` inherits from `NgoEvent`, so it has access to all of its methods like `startEvent`, which is where your custom event will be written.
 
@@ -19,7 +23,7 @@ This manager focuses on custom events created using classes that inherit from Ng
 
 ## StartCustomEvent()
 
-**StartCustomEvent\<T\>() **
+**StartCustomEvent\<T\>()**
 
      public static void StartCustomEvent<T>()
 
