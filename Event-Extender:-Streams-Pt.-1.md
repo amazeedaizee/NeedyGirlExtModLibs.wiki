@@ -1,3 +1,4 @@
+When creating custom streams
 
 # Ext Stream
     public abstract class ExtStream
