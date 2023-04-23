@@ -55,7 +55,7 @@ The stream window doesn't close automatically, so you would have to place `EndCu
 
 > Note: ExtActionStream is experimental. Some more testing has to be done regarding how it works in the game.
 
-While this plugin doesn't support adding in new stream topics, it does support adding in variations to existing ones. Enter in `ExtActionStream`, the class that deals with replacing said streams. (and by streams, I mean the streams you can choose to watch every night, not streams related to events.)<br/>
+While this plugin doesn't support adding in new stream topics, it does support adding in variations to existing ones. Enter in `ExtActionStream`, the class that deals with replacing said streams. (and by streams, I mean the normal streams you can choose to watch every night, not streams related to events.)<br/>
 
 Just have your class inherit from `ExtActionStream`, if you want to replace one of the normal streams with your own. `ExtActionStream` inherits from `ExtStream`, which means that you also have to add the required properties and methods from `ExtStream` as well.<br/>
 
@@ -67,7 +67,7 @@ _Okay but why does Id exist if StreamTitle is a thing?_<br/>
 `StreamTitle` is literally just the title of the stream, where it's possible for the stream title to change based on the current set language (if `NgoEx.TenTalk(stringId, LanguageType)` is set for `StreamTitle`). `Id` is meant to log the stream into the Action History, so the `Id` can't change. Therefore using a set string for `Id` is strongly recommended.<br/>
 
 **LabelData**<br/>
-This shows information about a stream (the topic, level, and title), and also shows how to get the stream data.<br/>
+This shows information about a stream (the topic, level, and title), and also shows which action in the game would give you the stream idea. It doesn't look like it at first, but this is the main data you would use to replace a normal stream.<br/>
 <br/>
 To first understand `LabelData` we must first understand how `AlphaTypeToData` works. Here is a general outline of the class:
 |Type       | Name        | Description |
@@ -88,9 +88,14 @@ To first understand `LabelData` we must first understand how `AlphaTypeToData` w
 
 Most of what makes up the class is just the name of the topic and the name of the stream itself in different languages. However, there are three fields that are really important here: <br/>
 
-`getJouken` is the main action that gives you the idea of a stream. You know that idea icon on Play Game where, if you do that action, the game gives you the Lets Play 1 stream if you haven't unlocked it yet? That's what `getJouken` is.<br/>
+`getJouken` is the main action that gives you the idea of a stream. You know that little exclamation mark on Play Game where, if you do that action, the game gives you the Lets Play 1 stream if you haven't unlocked it yet? That's what `getJouken` is.<br/>
 
-`NetaType` and `level` relates to the type of stream that's unlocked with that same topic and level. 
+`NetaType` and `level` relates to the type of stream that's unlocked with that same topic and level. With these fields, you would specify what kind of stream you want to replace. For instance, if you want to replace Conspiracy Theories 1 with your own version of it, in `LabelData`, your NetaType should be `AlphaType.Imbouron`, and your level should be 1.<br/>
+
+
+
+
+
 
 
 
