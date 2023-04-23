@@ -3,7 +3,7 @@
 
       public abstract class NgoExtEvent : NgoEvent
 
-**Public Properties, Functions, etc.**
+**Public Properties, Methods, etc.**
 
 |Modifier |Type       | Name        | Description |
 |-----------|-----------| ----------- | ----------- |
