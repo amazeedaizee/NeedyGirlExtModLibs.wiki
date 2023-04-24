@@ -1,7 +1,13 @@
-Custom streams when using this plugin are derived from either ExtStream or ExtActionStream, depending on what kind of stream you want to do.
+# Introduction
+
+So you saw all of the streams the game has to offer and you now want to make your own huh? Well, you've come to the right place! The **Event Extender: Streams** section of the wiki focuses on how to make your own streams using superclasses like `ExtStream/ExtActionStream`, and how to apply them to the game by using methods from `StreamExtender.`
+
+This page specifically focuses on what ExtStream and ExtActionStream is. 
 
 # Ext Stream
+```cs
     public abstract class ExtStream
+```
 
 ### Public Properties, Methods, etc.
 
@@ -37,9 +43,14 @@ You can also set attributes by accessing the Live class through using Singletons
 What happens after the stream script ends. (when the last `Playing` object has been called in `NowPlaying`)
 The stream window doesn't close automatically, so you would have to place `EndCustomStream()` in `AfterStream()`, if you want the stream window to close automatically.
 
-# Ext Action Stream
+### Example 
 
+I want to make a custom stream that has 
+
+# Ext Action Stream
+```cs
     public abstract class ExtActionStream : ExtStream
+```
 
 ### **Public Properties, Methods, etc.**
 
