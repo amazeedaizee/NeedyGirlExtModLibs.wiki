@@ -3,7 +3,7 @@ Custom streams when using this plugin are derived from either ExtStream or ExtAc
 # Ext Stream
     public abstract class ExtStream
 
-**Public Properties, Methods, etc.**
+### Public Properties, Methods, etc.
 
 |Modifier |Type       | Name        | Description |
 |-----------|-----------| ----------- | ----------- |
@@ -41,7 +41,7 @@ The stream window doesn't close automatically, so you would have to place `EndCu
 
     public abstract class ExtActionStream : ExtStream
 
-**Public Properties, Methods, etc.**
+### **Public Properties, Methods, etc.**
 
 |Modifier |Type       | Name        | Description |
 |-----------|-----------| ----------- | ----------- |
