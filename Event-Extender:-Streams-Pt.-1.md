@@ -66,10 +66,10 @@ _Okay but why does Id exist if StreamTitle is a thing?_<br/>
 <br/>
 `StreamTitle` is literally just the title of the stream, where it's possible for the stream title to change based on the current set language (if `NgoEx.TenTalk(stringId, LanguageType)` is set for `StreamTitle`). `Id` is meant to log the stream into the Action History, so the `Id` can't change. Therefore using a set string for `Id` is strongly recommended.<br/>
 
-**LabelData**<br/>
+**HintData**<br/>
 This shows information about a stream (the topic, level, and title), and also shows which action in the game would give you the stream idea. It doesn't look like it at first, but this is the main data you would use to replace a normal stream.<br/>
 <br/>
-To first understand `LabelData` we must first understand how `AlphaTypeToData` works. Here is a general outline of the class:
+To first understand `HintData` we must first understand how `AlphaTypeToData` works. Here is a general outline of the class:
 |Type       | Name        | Description |
 |-----------| ----------- | ----------- |
 |string|NetaGenreJP|The main topic of the stream in Japanese.|
@@ -90,12 +90,67 @@ Most of what makes up the class is just the name of the topic and the name of th
 
 `getJouken` is the main action that gives you the idea of a stream. You know that little exclamation mark on Play Game where, if you do that action, the game gives you the Lets Play 1 stream if you haven't unlocked it yet? That's what `getJouken` is.<br/>
 
-`NetaType` and `level` relates to the type of stream that's unlocked with that same topic and level. With these fields, you would specify what kind of stream you want to replace. For instance, if you want to replace Conspiracy Theories 1 with your own version of it, in `LabelData`, your NetaType should be `AlphaType.Imbouron`, and your level should be 1.<br/>
+`NetaType` and `level` relates to the type of stream that's unlocked with that same topic and level. With these fields, you would specify what kind of stream you want to replace. For instance, if you want to replace Conspiracy Theories 1 with your own version of it, in `HintData`, your NetaType should be `AlphaType.Imbouron`, and your level should be 1.<br/>
 
+**TweetResult**<br/>
+This is basically the tweet KAngel tweets out after she streams. If you also have the TextExtender plugin, you can place your own tweet by using `ExtTextExtender.GetUniqueIdNum<TweetType>(yourTweetId).`
 
+Though KAngel sometimes tweets out more than once after a stream, you can unfortunately only do it once in this plugin (for now at least).
 
+**SearchResult**<br/>
+The search result that appears if your custom normal stream is the last stream you did when doing Vanity Search. This property is set to virtual in case you already have a specific search result set to your stream using the TextExtender plugin with your list of `EgosaMaster.Param's`. If this property is not filled, the search result will appear empty when doing Vanity Search.<br/>
 
+More info on `EgosaMaster.Param` is in the `TextExtender: Search Results` page. Though to summarize, to set an EgosaMaster.Param to your custom normal stream, your `Type` in the param should be `haisin`, and your `Jouken` should be `_` + your `ExtActionStream Id`.
 
+**CommandResult**<br/>
+The stat changes that are applied to the Task Manager and to any streaming bonuses when your stream ends. If this is left empty, the game will just apply any default stat changes based on your stream topic and level.
+
+To understand CommandResult, we must also understand how CmdMaster.Param works. Here is the general outline of the class:
+
+|Type       | Name        | Description |
+|-----------| ----------- | ----------- |
+|string|ParentAct|The main parent of the current action.|
+|string|Id|The Id of the current action.|
+|string|LabelJp|The name of the current action in Japanese.|
+|string|LabelEn|The name of the current action in English.|
+|string|LabelCn|The name of the current action in Simplified Chinese.|
+|string|LabelKo|The name of the current action in Korean.|
+|string|LabelTw|The name of the current action in Traditional Chinese.|
+|string|DescJp|The description of the current action in Japanese.|
+|string|DescEn|The description of the current action in English.|
+|string|DescCn|The description of the current action in Simplified Chinese.|
+|string|DescKo|The description of the current action in Korean|
+|string|DescTw|The description of the current action in Traditional Chinese.|
+|int|PassingTime|How much time has passed after an action happens (i.e, if 2, time passes from Noon to Night, if 1, Noon to Dusk, etc)|
+|int|FollowerDelta|The base follower multiplier associated with the current action.|
+|int|StressDelta|How much Stress is added after the current action.|
+|int|YamiDelta|How much Mental Darkness is added after the current action.|
+|int|FavorDelta|How much Affection is added after the current action.|
+|int|OkusuriCount|How much Impact is added after the current action.|
+|int|OirokeCount|How much Experience is added after the current action.|
+|int|SNS|How much Pre-Stream Alert is added after the current action.|
+|int|GameCount|How much Gamer Girl is added after the current action.|
+|int|CinePhillCount|How much Cinephile is added after the current action.|
+|int|ShabekuriCount|How much Communication is added after the current action.|
+|int|Harumagedo|How much Rabbit Hole is added after the current action.|
+
+_There's also some other public fields such as AttentionDelta, but those aren't used in the game at all so let's not worry about them for now._
+
+As you can see, there's a lot to uncover. 
+
+With `ParentAct`, it should always be "Haishin", since the action being done is a stream. This also helps when applying Internet Angel 5's effect of zero stress on streaming.<br/>
+<br/>
+With the `Id` (different for the `ExtActionStream's` `Id`), the game determines what stream bonuses should be applied when calculating new followers, based on the name of the CmdMaster.Param's Id. For instance, the Id for the ASMR 5 stream is, literally, `ASMR_5`, so the game knows that this specific stream should apply the Experience bonus when calculating new followers.<br/>
+Luckily in `ExtActionStream`, you don't have to name your `Id` to something specific. Even better, you aren't limited to just one stream bonus! You can also add additional symbols (or only symbols, doesn't matter where) to the `CmdMaster.Param's` `Id`, each one representing a specific stream bonus:
+
+|Symbol     | Stream Bonus | 
+|-----------| ----------- | 
+|`!`|Impact | 
+|`@`|Gamer Girl | 
+|`#`|Cinephile | 
+|`$`|Experience | 
+
+Just... make sure not to put too much bonuses on one stream (this is to avoid cluttering in too much info when you hover over a stream label. Same goes for changing too many stats at once in one stream, and etc.)
 
 
 
