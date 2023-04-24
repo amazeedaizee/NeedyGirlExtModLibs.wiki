@@ -1,7 +1,9 @@
 
 # NgoExtEvent
 
-      public abstract class NgoExtEvent : NgoEvent
+```cs
+public abstract class NgoExtEvent : NgoEvent
+```
 
 **Public Properties, Methods, etc.**
 
@@ -25,7 +27,9 @@ This manager focuses on custom events created using classes that inherit from Ng
 
 **StartCustomEvent\<T\>()**
 
-     public static void StartCustomEvent<T>()
+```cs
+public static void StartCustomEvent<T>()
+```
 
 
  | Name     | Description |
@@ -38,7 +42,9 @@ This method automatically starts a custom event. (well... technically any event 
 
 **StartCustomEvent(NgoEvent ngoEvent)**
 
-     public static void StartCustomEvent(NgoEvent ngoEvent)
+```cs
+public static void StartCustomEvent(NgoEvent ngoEvent)
+```
 
 **Type Parameters**
 
@@ -50,8 +56,10 @@ This method automatically starts a custom event. (well... technically any event 
 
 **HijackOriginalEvent\<T, ExT\>()**
 
-    public static void HijackOriginalEvent<T, ExT>()
+```cs
+public static void HijackOriginalEvent<T, ExT>()
 
+```
 **Type Parameters**
     
 | Name     | Description |
@@ -66,6 +74,7 @@ Probably one of the more powerful methods in this class. The method allows you t
 
 Let's say you wanted to replace a specific ending in the game with your own. For instance, Nerdy Girl Overload. You only want your ending to happen when you have 1 million followers or more. Here's how you would format your custom event:
 
+```cs
     public class MyEnding : NgoExtEvent
     {
        public override bool SetCondition()
@@ -82,18 +91,20 @@ Let's say you wanted to replace a specific ending in the game with your own. For
           //your event
        };
     }
-
+```
 ...and here's how you would use `HijackOriginalEvent` to replace that ending with your own:
-
-    HijackOriginalEvent<Ending_Yarisute, MyEnding>();
+```cs
+HijackOriginalEvent<Ending_Yarisute, MyEnding>();
+```
 
 Note: `Ending_Yarisute` is the class that represents Nerdy Girl Overload.
 
 ### More Overloads
 
 **HijackOriginalEvent\<T\>(NgoExtEvent replacement)**
-
-    public static void HijackOriginalEvent<T>(NgoExtEvent replacement)
+```cs
+public static void HijackOriginalEvent<T>(NgoExtEvent replacement)
+```
 
 **Type Parameters**
     
@@ -111,9 +122,9 @@ Note: `Ending_Yarisute` is the class that represents Nerdy Girl Overload.
 ***
 
 **HijackOriginalEvent(NgoEvent original, NgoExtEvent replacement)**
-
-    public static void HijackOriginalEvent(NgoEvent original, NgoExtEvent replacement)
-
+```cs
+public static void HijackOriginalEvent(NgoEvent original, NgoExtEvent replacement)
+```
 
 **Parameters**
 
@@ -126,9 +137,9 @@ Note: `Ending_Yarisute` is the class that represents Nerdy Girl Overload.
 ***
 
 **HijackOriginalEvent\<T\>(List\<NgoExtEvent\> replacements)**
-
-    public static void HijackOriginalEvent<T>(List<NgoExtEvent> replacements)
-
+```cs
+public static void HijackOriginalEvent<T>(List<NgoExtEvent> replacements)
+```
 **Type Parameters**
     
 | Name        | Description |
@@ -147,9 +158,9 @@ Note: `Ending_Yarisute` is the class that represents Nerdy Girl Overload.
 
 
 **HijackOriginalEvent(NgoEvent original, List\<NgoExtEvent\> replacements)**
-
-    public static void HijackOriginalEvent(NgoEvent original, List<NgoExtEvent> replacements)
-
+```cs
+public static void HijackOriginalEvent(NgoEvent original, List<NgoExtEvent> replacements)
+```
 **Parameters**
 
 |Type       | Name        | Description |
@@ -160,9 +171,9 @@ Note: `Ending_Yarisute` is the class that represents Nerdy Girl Overload.
 ## SetRandomDayExtEvent()
 
 **SetRandomDayExtEvents(List<NgoExtEvent> extEventList)**
-
-        public static void SetRandomDayExtEvents(List<NgoExtEvent> extEventList)
-
+```cs
+public static void SetRandomDayExtEvents(List<NgoExtEvent> extEventList)
+```
 |Type       | Name        | Description |
 |-----------| ----------- | ----------- |
 |List\<NgoExtEvent\>| extEventList | The list of custom random day events to load. |
@@ -190,17 +201,17 @@ In addition to the table, you can add extra conditions to your event by using `S
 ## SetSpecial(Time)ExtEvent()
 
 **SetSpecialDayExtEvent(List\<NgoExtEvent\> extEventList)**
-
-      public static void SetSpecialDayExtEvent(List<NgoExtEvent> extEventList)
-
+```cs
+public static void SetSpecialDayExtEvent(List<NgoExtEvent> extEventList)
+```
 **SetSpecialNightExtEvent(List\<NgoExtEvent\> extEventList)**
-
-      public static void SetSpecialDayExtEvent(List<NgoExtEvent> extEventList)
-
+```cs
+public static void SetSpecialDayExtEvent(List<NgoExtEvent> extEventList)
+```
 **SetSpecialMidnightExtEvent(List\<NgoExtEvent\> extEventList)**
-
-      public static void SetSpecialDayExtEvent(List<NgoExtEvent> extEventList)
-
+```cs
+public static void SetSpecialDayExtEvent(List<NgoExtEvent> extEventList)
+```
 **Parameters**
 
 |Type       | Name        | Description |
