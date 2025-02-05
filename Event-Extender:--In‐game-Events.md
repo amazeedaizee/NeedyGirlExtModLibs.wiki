@@ -18,7 +18,9 @@ There are two functions/methods to specifically focus on here:
 | public   | virtual async | UniTask | startEvent(CancellationToken cancellationToken = default) | The event itself. base.startEvent(cancellationToken) signifies the start of an event. |
 | public   | n/a           | void    | endEvent()                                                | Signifies the end of an event.                                                        |
 
-##### startEvent(CancellationToken cancellationToken = default)
+### Important Functions
+
+#### startEvent(CancellationToken cancellationToken = default)
 
 ```cs
 public override async UniTask startEvent(CancellationToken cancellationToken = default)
@@ -44,7 +46,7 @@ public override async UniTask startEvent(CancellationToken cancellationToken = d
 
 After that, you can edit your event however you want, though when you're done...
 
-##### endEvent()
+#### endEvent()
 
 ```cs
 public void endEvent()
