@@ -1,6 +1,6 @@
-# Welcome to the NeedyGirlExtender wiki!
+# Welcome to the Needy Girl Extended Modding Library wiki!
 
-### This wiki will outline some things, I guess.
+### This wiki will outline some things, I guess. Still a WIP!
 
 Tutorials and some other documentation on these plugins will also be featured here as well.
 
